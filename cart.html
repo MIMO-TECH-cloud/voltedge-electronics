@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Your cart | VoltEdge{% endblock %}
+{% block content %}
+<section class="container section-space narrow-page">
+  <p class="eyebrow">YOUR SELECTION</p><h1>Your shopping cart</h1>
+  {% if items %}
+  <form method="post" action="{{ url_for('update_cart') }}">
+    {% for item in items %}
+    <div class="cart-row">
+      <div><strong>{{ item.product.name }}</strong><small class="d-block text-muted">KSh {{ "{:,}".format(item.product.price) }} each</small></div>
+      <input class="form-control quantity-input" type="number" min="0" max="{{ item.product.stock }}" name="{{ item.product.id }}" value="{{ item.quantity }}" aria-label="Quantity for {{ item.product.name }}">
+      <strong>KSh {{ "{:,}".format(item.subtotal) }}</strong>
+    </div>
+    {% endfor %}
+    <button class="btn btn-outline-dark mt-3">Update cart</button>
+  </form>
+  <div class="cart-total"><span>Subtotal</span><strong>KSh {{ "{:,}".format(total) }}</strong></div>
+  <p class="text-muted small">Delivery charges, if any, can be confirmed with the store.</p>
+  <a class="btn btn-accent btn-lg w-100" href="{{ url_for('checkout') }}">Continue to checkout</a>
+  {% else %}
+  <div class="empty-state"><p>Your cart is empty for now.</p><a class="btn btn-accent" href="{{ url_for('shop') }}">Browse products</a></div>
+  {% endif %}
+</section>
+{% endblock %}

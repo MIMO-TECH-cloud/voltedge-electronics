@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard | VoltEdge{% endblock %}
+{% block content %}
+<section class="container section-space">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3"><div><p class="eyebrow">STORE MANAGEMENT</p><h1>Dashboard</h1></div><div class="d-flex gap-2"><a class="btn btn-accent" href="{{ url_for('new_product') }}">Add product</a><form method="post" action="{{ url_for('admin_logout') }}"><button class="btn btn-outline-dark">Log out</button></form></div></div>
+  <h2 class="mt-5 mb-3">Products</h2><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th></tr></thead><tbody>{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ p.category }}</td><td>KSh {{ "{:,}".format(p.price) }}</td><td>{{ p.stock }}</td></tr>{% else %}<tr><td colspan="4">No products yet.</td></tr>{% endfor %}</tbody></table></div>
+  <h2 class="mt-5 mb-3">Orders</h2><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Update</th></tr></thead><tbody>
+  {% for order in orders %}<tr><td>#{{ order.id }}</td><td>{{ order.customer_name }}<small class="d-block text-muted">{{ order.phone }}</small></td><td>KSh {{ "{:,}".format(order.total) }}</td><td>{{ order.status }}</td><td><form method="post" action="{{ url_for('update_order_status', order_id=order.id) }}" class="d-flex gap-2"><select name="status" class="form-select form-select-sm">{% for s in ['Pending','Processing','Shipped','Completed','Cancelled'] %}<option {% if order.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="btn btn-sm btn-dark">Save</button></form></td></tr>{% else %}<tr><td colspan="5">No orders yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

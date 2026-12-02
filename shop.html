@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Shop | VoltEdge Electronics{% endblock %}
+{% block content %}
+<section class="container section-space">
+  <div class="page-heading"><p class="eyebrow">THE COLLECTION</p><h1>Find your next favourite.</h1><p>Browse our electronics and everyday tech essentials.</p></div>
+  <form class="filter-bar row g-2 mb-4" method="get">
+    <div class="col-md-7"><input class="form-control" name="q" value="{{ search }}" placeholder="Search products..."></div>
+    <div class="col-md-3"><select class="form-select" name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><button class="btn btn-dark w-100">Filter</button></div>
+  </form>
+  <div class="row g-4">
+    {% for product in products %}
+    <div class="col-12 col-sm-6 col-lg-3"><article class="product-card h-100">
+      <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-image"><img src="{{ product.image_url }}" alt="{{ product.name }}" onerror="this.src='https://placehold.co/600x450/f1f2f4/252525?text=VoltEdge+Product'"></a>
+      <div class="product-info"><small>{{ product.category }} · {{ product.stock }} in stock</small><h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3>
+        <div class="d-flex justify-content-between align-items-center"><strong>KSh {{ "{:,}".format(product.price) }}</strong>
+          <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}"><button class="add-button" {% if product.stock < 1 %}disabled{% endif %}>+</button></form>
+        </div>
+      </div>
+    </article></div>
+    {% else %}<div class="col-12"><div class="empty-state"><h3>No products found</h3><p>Try another search or category.</p><a href="{{ url_for('shop') }}" class="btn btn-dark">Clear filters</a></div></div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

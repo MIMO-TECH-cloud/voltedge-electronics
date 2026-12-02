@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Add product | VoltEdge{% endblock %}
+{% block content %}
+<section class="container section-space narrow-page">
+  <p class="eyebrow">CATALOGUE</p><h1>Add a product</h1>
+  <form method="post" class="checkout-form">
+    <label class="form-label">Product name</label><input class="form-control mb-3" name="name" required>
+    <label class="form-label">Category</label><input class="form-control mb-3" name="category" placeholder="Phones, Laptops, Audio..." required>
+    <label class="form-label">Description</label><textarea class="form-control mb-3" name="description" rows="4" required></textarea>
+    <label class="form-label">Price (KSh)</label><input class="form-control mb-3" name="price" type="number" min="0" required>
+    <label class="form-label">Stock quantity</label><input class="form-control mb-3" name="stock" type="number" min="0" required>
+    <label class="form-label">Image URL (optional)</label><input class="form-control mb-4" name="image_url" type="url">
+    <button class="btn btn-accent w-100">Save product</button>
+  </form>
+</section>
+{% endblock %}

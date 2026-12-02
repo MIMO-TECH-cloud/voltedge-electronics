@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Checkout | VoltEdge{% endblock %}
+{% block content %}
+<section class="container section-space narrow-page">
+  <p class="eyebrow">ALMOST THERE</p><h1>Delivery details</h1>
+  <div class="checkout-summary"><strong>Order total</strong><strong>KSh {{ "{:,}".format(total) }}</strong></div>
+  <form method="post" class="checkout-form">
+    <label class="form-label">Full name</label><input class="form-control mb-3" name="customer_name" required>
+    <label class="form-label">Email address</label><input class="form-control mb-3" type="email" name="email" required>
+    <label class="form-label">Phone number</label><input class="form-control mb-3" name="phone" placeholder="e.g. 07..." required>
+    <label class="form-label">Delivery address</label><textarea class="form-control mb-4" name="address" rows="3" required></textarea>
+    <button class="btn btn-accent btn-lg w-100">Place order</button>
+    <p class="small text-muted mt-3">This demo records your order as pending. It does not take payment yet.</p>
+  </form>
+</section>
+{% endblock %}

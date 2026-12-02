@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}VoltEdge | Electronics made simple{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">THE NEXT STEP IN EVERYDAY TECH</p>
+      <h1>Good tech.<br><span>Better days.</span></h1>
+      <p class="hero-text">Find the devices that make work, study and downtime a little better.</p>
+      <a class="btn btn-accent btn-lg" href="{{ url_for('shop') }}">Explore the shop <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-art">
+      <div class="hero-orbit"></div>
+      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900" alt="Modern smartphone" class="hero-phone">
+      <div class="hero-note">Everyday essentials<br><strong>All in one place.</strong></div>
+    </div>
+  </div>
+</section>
+<section class="container section-space">
+  <div class="section-heading">
+    <div><p class="eyebrow">PICK YOUR NEXT UPGRADE</p><h2>Featured products</h2></div>
+    <a href="{{ url_for('shop') }}" class="text-link">View all products →</a>
+  </div>
+  <div class="row g-4">
+    {% for product in featured %}
+    <div class="col-12 col-sm-6 col-lg-3">
+      <article class="product-card h-100">
+        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-image">
+          <img src="{{ product.image_url }}" alt="{{ product.name }}" onerror="this.src='https://placehold.co/600x450/f1f2f4/252525?text=VoltEdge+Product'">
+        </a>
+        <div class="product-info">
+          <small>{{ product.category }}</small>
+          <h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3>
+          <div class="d-flex justify-content-between align-items-center">
+            <strong>KSh {{ "{:,}".format(product.price) }}</strong>
+            <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}"><button class="add-button" aria-label="Add {{ product.name }} to cart">+</button></form>
+          </div>
+        </div>
+      </article>
+    </div>
+    {% else %}
+    <p>No products yet. Add products from the admin area.</p>
+    {% endfor %}
+  </div>
+</section>
+<section class="trust-strip"><div class="container row g-3 text-center"><div class="col-md-4"><strong>01 / Useful tech</strong><p>Products for everyday life</p></div><div class="col-md-4"><strong>02 / Clear pricing</strong><p>Prices shown in Kenyan shillings</p></div><div class="col-md-4"><strong>03 / Easy ordering</strong><p>A simple way to place an order</p></div></div></section>
+{% endblock %}

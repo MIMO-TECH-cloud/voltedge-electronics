@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Order received | VoltEdge{% endblock %}
+{% block content %}
+<section class="container section-space narrow-page text-center">
+  <div class="success-mark">✓</div><p class="eyebrow">ORDER RECEIVED</p><h1>Thanks, {{ order.customer_name }}.</h1>
+  <p>Your order <strong>#{{ order.id }}</strong> has been recorded. The store will contact you using {{ order.phone }} to confirm delivery.</p>
+  <div class="checkout-summary"><span>Order total</span><strong>KSh {{ "{:,}".format(order.total) }}</strong></div>
+  <a href="{{ url_for('shop') }}" class="btn btn-accent mt-3">Continue shopping</a>
+</section>
+{% endblock %}

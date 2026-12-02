@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | VoltEdge{% endblock %}
+{% block content %}
+<section class="container section-space">
+  <div class="row g-5 align-items-center">
+    <div class="col-lg-6"><div class="detail-image"><img src="{{ product.image_url }}" alt="{{ product.name }}" onerror="this.src='https://placehold.co/800x650/f1f2f4/252525?text=VoltEdge+Product'"></div></div>
+    <div class="col-lg-6 product-detail-copy"><p class="eyebrow">{{ product.category }}</p><h1>{{ product.name }}</h1><p class="detail-price">KSh {{ "{:,}".format(product.price) }}</p><p>{{ product.description }}</p><p class="stock-note">{{ product.stock }} available</p>
+      <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}"><button class="btn btn-accent btn-lg" {% if product.stock < 1 %}disabled{% endif %}>Add to cart</button></form>
+      <a class="text-link d-inline-block mt-3" href="{{ url_for('shop') }}">← Back to shop</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
